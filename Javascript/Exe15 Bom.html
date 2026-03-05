@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript  BOM Exercise 15</title>
+</head>
+<body>
+    <!-- Alert, Confirm, and Prompt -->
+     <button id="start">Click Me</button>
+     <p id="result"></p>
+     <!-- redirect page -->
+      <button id="redirect">Go to Another page</button>
+    <script>
+        //Alert, Confirm, and prompt
+        document.getElementById("start").addEventListener("click", function(){
+            alert("Welcome to the site!");
+            let ConfirmResponse = confirm("Do you want to proceed?");
+            if (ConfirmResponse){
+                let name = prompt("What is your name?");
+                if(name){
+                    document.getElementById("result").innerText = `Hello, ${name}!`;
+                }else{
+                    document.getElementById("result").innerText = "You didn't enter a name.";
+                }
+            }else{
+                document.getElementById("result").innerText = "You chose not to proceed.";
+            }
+        })
+        //Redirect Page
+        document.getElementById("redirect").addEventListener("click", function(){
+            location.href = "Exe14Dom.html";
+        });
+    </script>
+</body>
+</html>

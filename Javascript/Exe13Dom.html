@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Exercise 13</title>
+</head>
+<body>
+    <img src="download (3).jpg" alt="width:800px;height:500px;"
+    onclick="changeImg()" id="MyImage">
+    <h1 id="MyHeading">This is Heading1</h1>
+    <script>
+        function changeImg(){
+            document.getElementById('MyImage').src="download (15).jpg"
+        }
+        document.getElementById('MyHeading').addEventListener("click",()=>{
+            document.getElementById('MyHeading').style.background="Yellow"
+        })
+        document.getElementById('MyHeading').addEventListener("mouseover",()=>{
+            document.getElementById('MyHeading').style.color="Red"
+                document.getElementById('MyHeading').innerHTML="This is Cool"
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Page</title>
+    <style>
+        body{
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+        .container{
+            width: 90%;
+            margin: auto;
+        }
+        .container h2{
+            text-align: center;
+        }
+        .search{            
+           display: flex;
+           justify-content: center;
+        }
+        #searchinput{
+            width: 70%;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .row{
+            display:flex;
+            margin: 50px 0px;
+            
+        }
+        .col4{
+            flex:1;
+            padding: 20px;
+            text-align: center;
+            max-width: 25%;
+            transition: all 0.3s ease;
+            
+        }
+        .col4 img{
+            width: 100%;
+        }
+           /* Hide product when not matched */
+        .hidden {
+        display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Products Page</h2>
+
+        <div class="search">
+            <input type="text" name="" id="searchinput" placeholder="Enter name you want to search">
+        </div>
+
+        <div class="row" id="rowshow">
+            <div class="col4">
+                <div class="box">
+                    <img src="./about.jpg" alt="">
+                    <h4>Product One</h4>
+                    <p>Price: $20</p>
+                    <button>Add To Cart</button>
+                </div>
+            </div>
+            <div class="col4">
+                <div class="box">
+                    <img src="./about.jpg" alt="">
+                    <h4>Product Two</h4>
+                    <p>Price: $20</p>
+                    <button>Add To Cart</button>
+                </div>
+            </div>
+            <div class="col4">
+                <div class="box">
+                    <img src="./about.jpg" alt="">
+                    <h4>Product Three One</h4>
+                    <p>Price: $20</p>
+                    <button>Add To Cart</button>
+                </div>
+            </div>
+            <div class="col4">
+                <div class="box">
+                    <img src="./about.jpg" alt="">
+                    <h4>Product Four</h4>
+                    <p>Price: $20</p>
+                    <button>Add To Cart</button>
+                </div>
+            </div>
+            
+        </div>
+        <div class="row" id="rowshow">
+             <div class="col4">
+                <div class="box">
+                    <img src="./about.jpg" alt="">
+                    <h4>Cakes</h4>
+                    <p>Price: $20</p>
+                    <button>Add To Cart</button>
+                </div>
+            </div>
+            <div class="col4">
+                <div class="box">
+                    <img src="./about.jpg" alt="">
+                    <h4>Pepsi</h4>
+                    <p>Price: $20</p>
+                    <button>Add To Cart</button>
+                </div>
+            </div>
+            <div class="col4">
+                <div class="box">
+                    <img src="./about.jpg" alt="">
+                    <h4>Strawberry</h4>
+                    <p>Price: $20</p>
+                    <button>Add To Cart</button>
+                </div>
+            </div>
+            <div class="col4">
+                <div class="box">
+                    <img src="./about.jpg" alt="">
+                    <h4>Pineapple</h4>
+                    <p>Price: $20</p>
+                    <button>Add To Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const searchInput = document.getElementById("searchinput");
+        const products = document.getElementsByClassName("col4");
+
+        searchInput.addEventListener("keyup", function() {
+        const filter = searchInput.value.toLowerCase();
+        for (let i = 0; i < products.length; i++) {
+            const title = products[i].getElementsByTagName("h4")[0].textContent.toLowerCase();
+            if (title.includes(filter)) {
+            products[i].classList.remove("hidden");
+            } else {
+            products[i].classList.add("hidden");
+            }
+        }
+        });
+
+    
+    </script>
+</body>
+</html>

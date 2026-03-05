@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+   
+    <link rel="stylesheet" 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css
+">
+</head>
+<body>
+    <div class="container my-5 p-3">
+        <h1 class="text-center">Shop</h1>
+        <div class="row my-4">
+            <div class="col-md-4">
+                <div class="card p-2">
+                    <img src="./img1.jpg" alt="" class="img-top" style="height: 350px;">
+                    <h3>Product 1</h3>
+                    <p>$ 10</p>
+                    <button class="btn btn-primary w-50 add-to-cart"  data-name="Product 1" data-price="10">Add to Cart</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-2">
+                    <img src="./img2.jpg" alt="" class="img-top" style="height: 350px;">
+                    <h3>Product 2</h3>
+                    <p>$ 20</p>
+                    <button class="btn btn-primary w-50 add-to-cart"  data-name="Product 2" data-price="20">Add to Cart</button>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-2">
+                    <img src="./img3.jpg" alt="" class="img-top" style="height: 350px;">
+                    <h3>Product 3</h3>
+                    <p>$ 15</p>
+                    <button class="btn btn-primary w-50 add-to-cart"  data-name="Product 3" data-price="15">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="text-end">            
+        <a href="cart.html" class="btn btn-secondary ">View Cart</a>
+        </div>
+    </div>
+
+        <script>
+        let cart=JSON.parse(sessionStorage.getItem('cart'))||{}
+        let addtocart=document.querySelectorAll('.add-to-cart')     
+
+        addtocart.forEach((button)=>{
+            button.addEventListener('click',(e)=>{
+                    let name=e.target.dataset.name;
+                    let price=e.target.dataset.price;                   
+
+                    if (cart[name]) {
+                        cart[name].quantity +=1
+                    } else {
+                        cart[name]={price,quantity:1}
+                    }
+                    sessionStorage.setItem('cart',JSON.stringify(cart))
+                    alert(`${name} have been added to your cart`)
+            })
+        })
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

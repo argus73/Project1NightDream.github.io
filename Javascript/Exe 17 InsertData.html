@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insert Data</title>
+</head>
+
+<body>
+    <button class="add-to-cart" data-name="apple" data-price="2.5">Add Apple to Cart
+    </button>
+    <button class="add-to-cart" data-name="banana" data-price="1.8">Add Banana to Cart
+    </button>
+    <script>
+        //Add event listener for the page has loaded
+        document.addEventListener("DOMContentLoaded", () => {
+            // Select all buttons with the class add to cart
+            const addtoCartButton = document.querySelectorAll(".add-to-cart");
+            //Loop through each button
+            addtoCartButton.forEach((button) => {
+                button.addEventListener("click", (e) => {
+                    //Extract the name and price from the clicked button's data attributes
+                    const name = e.target.dataset.name;
+                    const price = parseFloat(e.target.dataset.price);
+                    //output the extracted values to the console for debuggig
+                    console.log("Product Name: " + name);
+                    console.log("Product Price: " + price);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

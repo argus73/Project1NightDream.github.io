@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Data</title>
+</head>
+
+<body>
+    <script>
+        const cart = {
+            apple: 2,
+            banana: 3,
+        };
+        //Save  the cart to sessionStorage
+        sessionStorage.setItem("cart", JSON.stringify(cart));
+        // Retrieve the cart from sessionStorage
+        const storedCart = JSON.parse(sessionStorage.getItem("cart"));
+        console.log(storedCart);
+    </script>
+</body>
+
+</html>

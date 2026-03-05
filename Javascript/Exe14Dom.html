@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Exercise 14</title>
+</head>
+
+<body>
+    <div id="MyDiv" style="width: 200px; height: 100px; background: lightgoldenrodyellow;">You Good</div>
+    <p id="MyDiv"></p>
+
+    <input type="text" id="inputField" placeholder="Type something...">
+    <p id="KeyOutput"></p>
+
+    <form id="myform">
+        <input type="text" placeholder="Enter Name" required>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="formoutput"></p>
+
+    <select id="colorSelect">
+        <option value="red">Red</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="yellow">Yellow</option>
+        <option value="purple">Purple</option>
+    </select>
+    <p id="colorOutput"></p>
+
+    <h3>Resize Event</h3>
+    <p id="resizeOutput">Resize the browser window to see the effect.</p>
+
+    <div id="scrollDiv"
+     style="height: 100px; overflow-y: scroll; border: 1px solid black;">
+     <p>Scroll me!</p>
+     <p>More content...</p>
+     <p>Event More content...</p>
+    </div>
+    <p id="scrollOutput"></p>
+
+    <h3>Input Event</h3>
+    <input type="text" id="liveinput" placeholder="Type something...">
+    <p id="liveOutput"></p>
+
+
+    <script>
+        //Mouseover
+        const MyDiv = document.getElementById('MyDiv');
+        MyDiv.addEventListener("mouseover", () => {
+            MyDiv.style.background = "Green";
+            document.getElementById('MyDiv').innerText = "You Are Cool";
+        });
+        //Mouseout
+        MyDiv.addEventListener("mouseout", () => {
+            MyDiv.style.background = "Blue";
+            document.getElementById('MyDiv').innerText = "You Are Gay";
+        });
+        //Keydown and Keyout Events
+        document
+            .getElementById("inputField").addEventListener("keydown", () => {
+                document.getElementById("KeyOutput").innerText = `Key Pressed! ${event.key}`;
+            })
+        document.getElementById("inputField").addEventListener("keyup", () => {
+            document.getElementById("KeyOutput").innerText = "Key Released!";
+        })
+        //subbmit Events
+        document.getElementById("myform").addEventListener("submit", (event) => {
+            event.preventDefault();
+            //Prevents page Reload
+            document.getElementById("formoutput").innerText = "Form Submitted!";
+        })
+        //Change Events
+        document.getElementById("colorSelect").addEventListener("change", (event) => {
+            document.getElementById("colorOutput").innerText = `Selected Color: ${event.target.value}`;
+            document.getElementById("colorOutput").style.backgroundColor = event.target.value;
+        })
+        //Resize Event
+        window.addEventListener("resize",() =>{
+            document.getElementById("resizeOutput").innerText =
+            `Window size: ${window.innerWidth} x ${window.innerHeight}`;
+        });
+        //Scroll Event
+        document.getElementById("scrollDiv").addEventListener("scroll", () => {
+            document.getElementById("scrollOutput").innerText = "Scrolling!";
+        })
+        //input Event
+        document.getElementById("liveinput").addEventListener("input", (event) => {
+            document.getElementById("liveOutput").innerText = `You Typed: ${event.target.value}`;
+        })
+        
+    </script>
+</body>
+
+</html>
